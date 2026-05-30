@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A local-first notebook reproducibility card generator for study and research notes."
+    />
+    <title>Repro Notebook Card</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Academic workflow helper</p>
+        <h1>Repro Notebook Card</h1>
+      </div>
+      <div class="header-actions" aria-label="Project actions">
+        <button type="button" id="load-sample">Load sample</button>
+        <button type="button" id="copy-card">Copy card</button>
+        <button type="button" id="download-card">Download .md</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="input-panel" aria-labelledby="input-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Input</p>
+            <h2 id="input-title">Notebook or run notes</h2>
+          </div>
+          <button type="button" id="clear-notes" class="quiet-button">Clear</button>
+        </div>
+
+        <form id="review-form">
+          <fieldset class="mode-group">
+            <legend>Review mode</legend>
+            <label>
+              <input type="radio" name="mode" value="quick" />
+              Quick
+            </label>
+            <label>
+              <input type="radio" name="mode" value="lab" checked />
+              Lab
+            </label>
+            <label>
+              <input type="radio" name="mode" value="paper" />
+              Paper
+            </label>
+          </fieldset>
+
+          <textarea
+            id="notes-input"
+            spellcheck="true"
+            aria-label="Notebook notes to review"
+          ></textarea>
+          <button type="submit" class="primary-button">Review notes</button>
+        </form>
+      </section>
+
+      <section class="results-panel" aria-labelledby="result-title">
+        <div class="score-strip">
+          <div id="score-ring" class="score-ring" data-status="needs-notes">
+            <span id="score-value">0</span>
+            <small>/100</small>
+          </div>
+          <div>
+            <p class="eyebrow">Reproducibility pass</p>
+            <h2 id="result-title"><span id="status-label">Needs notes</span></h2>
+            <p id="summary" class="summary"></p>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <section class="result-section" aria-labelledby="checklist-title">
+            <h3 id="checklist-title">Checklist</h3>
+            <ul id="checklist" class="checklist"></ul>
+          </section>
+
+          <section class="result-section" aria-labelledby="risk-title">
+            <h3 id="risk-title">Risk notes</h3>
+            <ul id="risk-list" class="risk-list"></ul>
+          </section>
+
+          <section class="result-section wide" aria-labelledby="cell-title">
+            <h3 id="cell-title">Cell map</h3>
+            <ol id="cell-map" class="cell-map"></ol>
+          </section>
+
+          <section class="result-section wide" aria-labelledby="markdown-title">
+            <h3 id="markdown-title">Markdown card</h3>
+            <textarea id="markdown-output" readonly aria-label="Generated Markdown report"></textarea>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

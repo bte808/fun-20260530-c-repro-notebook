@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Repro Notebook Card">
+  <rect width="64" height="64" rx="14" fill="#f7f8f5"/>
+  <path d="M18 14h26a6 6 0 0 1 6 6v30H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#ffffff" stroke="#1d7f73" stroke-width="3"/>
+  <path d="M22 26h18M22 34h14M22 42h20" stroke="#1e2520" stroke-width="3" stroke-linecap="round"/>
+  <path d="m42 20 4 4 8-9" fill="none" stroke="#b35c00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

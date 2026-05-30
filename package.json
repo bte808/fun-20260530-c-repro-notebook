@@ -1,0 +1,19 @@
+{
+  "name": "fun-20260530-c-repro-notebook",
+  "version": "1.0.0",
+  "description": "A local-first notebook reproducibility card generator for study and research notes.",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/smoke-test.mjs",
+    "check": "node scripts/smoke-test.mjs && git diff --check"
+  },
+  "keywords": [
+    "academic-tool",
+    "reproducibility",
+    "notebook",
+    "study-tool",
+    "local-first"
+  ],
+  "author": "bte808",
+  "license": "MIT"
+}
