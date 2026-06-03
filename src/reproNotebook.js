@@ -365,6 +365,41 @@ export function buildMarkdownReport(analysis) {
   return lines.join("\n");
 }
 
+function rerunLines(analysis) {
+  return analysis.cells.map((cell) => {
+    const tags = cell.tags.length ? cell.tags.join(", ") : "untagged";
+    return `- ${cell.id}: ${cell.title} (${tags})`;
+  });
+}
+
+export function buildFixPlan(analysis) {
+  const lines = [
+    "# Notebook Rerun Fix Plan",
+    "",
+    `Status: ${statusLabel(analysis.status)}`,
+    `Score: ${analysis.score}/100`,
+    `Review mode: ${analysis.mode}`,
+    "",
+    "## Priority gaps",
+    ...(analysis.missing.length
+      ? analysis.missing.map((item) => `- ${item.label}: ${item.fix}`)
+      : ["- No missing checklist items detected. Keep the current provenance notes visible."]),
+    "",
+    "## Risk checks",
+    ...(analysis.risks.length
+      ? analysis.risks.map(
+          (risk) => `- [${risk.severity}] ${risk.label}: ${risk.advice} Evidence: ${risk.evidence}`
+        )
+      : ["- No reproducibility risks detected by this helper."]),
+    "",
+    "## Rerun order",
+    ...rerunLines(analysis),
+    "",
+    "Use this plan before sharing the notebook card or asking someone else to rerun the work."
+  ];
+  return lines.join("\n");
+}
+
 export function downloadFilename(prefix = "repro-notebook-card") {
   const date = new Date().toISOString().slice(0, 10);
   return `${prefix}-${date}.md`;

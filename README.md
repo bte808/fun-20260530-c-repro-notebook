@@ -4,6 +4,10 @@ Repro Notebook Card is a local-first academic helper for turning rough notebook 
 
 It is useful for students, teaching assistants, lab groups, and paper-reading groups that want to make a notebook easier to rerun before sharing it. It is not a code runner and it does not verify scientific conclusions, citations, data rights, or package behavior.
 
+## Live demo
+
+Try it in the browser: <https://bte808.github.io/fun-20260530-c-repro-notebook/>
+
 ## Why this exists
 
 Notebook workflows are easy to understand while you are working, but hard to rerun later when the data source, package versions, random seed, or output files are only implicit. This tool gives the notebook a small "handoff card" so another reader can see what is ready and what needs evidence.
@@ -21,6 +25,7 @@ Only the workflow idea was borrowed. The code, design, sample text, and copy in 
 - Check for a clear goal, data source, environment, random seed, parameters, outputs, and assumptions.
 - Flag common reproducibility risks such as hard-coded local paths, private data hints, manual hidden state, unsupported claims, missing seeds, and out-of-order cell numbers.
 - Generate a Markdown "Repro Notebook Card" for copying or downloading.
+- Generate a shorter "Notebook Rerun Fix Plan" for handing specific cleanup work to a teammate.
 - Save the draft locally in the browser so a refresh does not lose work.
 
 ## Learning and research scenarios
@@ -62,8 +67,9 @@ npm run check
 1. Paste notebook or run notes.
 2. Choose `Quick`, `Lab`, or `Paper` review mode.
 3. Read the score, checklist, risks, and cell map.
-4. Copy or download the Markdown card.
-5. Fix the notebook notes and review again.
+4. Copy the fix plan when the notebook needs focused cleanup.
+5. Copy or download the Markdown card.
+6. Fix the notebook notes and review again.
 
 ## Limits
 

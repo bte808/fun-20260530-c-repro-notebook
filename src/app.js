@@ -1,5 +1,6 @@
 import {
   analyzeNotebookNotes,
+  buildFixPlan,
   buildMarkdownReport,
   downloadFilename,
   sampleNotes
@@ -12,6 +13,7 @@ const elements = {
   form: document.querySelector("#review-form"),
   modeInputs: [...document.querySelectorAll("input[name='mode']")],
   sampleButton: document.querySelector("#load-sample"),
+  fixPlanButton: document.querySelector("#copy-fix-plan"),
   clearButton: document.querySelector("#clear-notes"),
   copyButton: document.querySelector("#copy-card"),
   downloadButton: document.querySelector("#download-card"),
@@ -23,11 +25,13 @@ const elements = {
   risks: document.querySelector("#risk-list"),
   cells: document.querySelector("#cell-map"),
   markdown: document.querySelector("#markdown-output"),
+  fixPlan: document.querySelector("#fix-plan-output"),
   toast: document.querySelector("#toast")
 };
 
 let latestAnalysis = null;
 let latestMarkdown = "";
+let latestFixPlan = "";
 
 function currentMode() {
   return elements.modeInputs.find((input) => input.checked)?.value || "lab";
@@ -144,6 +148,7 @@ function statusText(status) {
 function render() {
   latestAnalysis = analyzeNotebookNotes(elements.input.value, { mode: currentMode() });
   latestMarkdown = buildMarkdownReport(latestAnalysis);
+  latestFixPlan = buildFixPlan(latestAnalysis);
 
   elements.score.textContent = `${latestAnalysis.score}`;
   elements.scoreRing.style.setProperty("--score", `${latestAnalysis.score * 3.6}deg`);
@@ -151,6 +156,7 @@ function render() {
   elements.status.textContent = statusText(latestAnalysis.status);
   elements.summary.textContent = latestAnalysis.summary;
   elements.markdown.value = latestMarkdown;
+  elements.fixPlan.value = latestFixPlan;
 
   renderChecklist(latestAnalysis.checklist);
   renderRisks(latestAnalysis.risks);
@@ -176,6 +182,18 @@ async function copyReport() {
     elements.markdown.focus();
     elements.markdown.select();
     showToast("Clipboard blocked. Markdown selected for manual copy.");
+  }
+}
+
+async function copyFixPlan() {
+  if (!latestFixPlan) render();
+  try {
+    await navigator.clipboard.writeText(latestFixPlan);
+    showToast("Fix plan copied.");
+  } catch {
+    elements.fixPlan.focus();
+    elements.fixPlan.select();
+    showToast("Clipboard blocked. Fix plan selected for manual copy.");
   }
 }
 
@@ -212,6 +230,7 @@ elements.clearButton.addEventListener("click", () => {
   showToast("Draft cleared.");
 });
 elements.copyButton.addEventListener("click", copyReport);
+elements.fixPlanButton.addEventListener("click", copyFixPlan);
 elements.downloadButton.addEventListener("click", downloadReport);
 
 restoreDraft();
@@ -221,6 +240,9 @@ window.__REPRO_NOTEBOOK_DEBUG__ = {
   analyzeNotebookNotes,
   get latestAnalysis() {
     return latestAnalysis;
+  },
+  get latestFixPlan() {
+    return latestFixPlan;
   },
   loadSample() {
     elements.input.value = sampleNotes;

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import {
   analyzeNotebookNotes,
+  buildFixPlan,
   buildMarkdownReport,
   sampleNotes,
   segmentCells
@@ -49,8 +50,16 @@ assert.ok(markdown.includes("# Repro Notebook Card"), "markdown title should be 
 assert.ok(markdown.includes("## Cell map"), "markdown should include the cell map");
 assert.ok(markdown.includes("does not verify code execution"), "markdown should include the caution note");
 
+const fixPlan = buildFixPlan(riskyAnalysis);
+assert.ok(fixPlan.includes("# Notebook Rerun Fix Plan"), "fix plan title should be present");
+assert.ok(fixPlan.includes("## Priority gaps"), "fix plan should include missing checklist work");
+assert.ok(fixPlan.includes("## Risk checks"), "fix plan should include risk remediation");
+assert.ok(fixPlan.includes("Random step without a visible seed"), "fix plan should carry risk labels");
+assert.ok(fixPlan.includes("Cell 2"), "fix plan should include rerun order");
+
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 assert.ok(html.includes('id="notes-input"'), "page should expose the main notes input");
+assert.ok(html.includes('id="copy-fix-plan"'), "page should expose the fix plan copy action");
 assert.ok(html.includes('type="module"'), "page should load as an ES module app");
 
 console.log("Smoke test passed: parser, risks, markdown export, and static files are present.");
